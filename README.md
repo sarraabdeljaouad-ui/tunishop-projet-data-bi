@@ -23,7 +23,7 @@ l'entrepôt de données, les cubes OLAP, les tableaux de bord, l'analyse, le mac
 
 ```mermaid
 flowchart LR
-    A[Fichiers bruts<br/>92 fichiers] -->|Python| B[(STG_RAW)]
+    A[Fichiers bruts<br/>94 fichiers] -->|Python| B[(STG_RAW)]
     B -->|procédures SQL<br/>MERGE| C[(STG_CLEAN)]
     C -->|MERGE| D[(STG_INTEGRATED)]
     D -->|SSIS| E[(TuniShop_DWH<br/>13 dimensions, 10 faits)]
