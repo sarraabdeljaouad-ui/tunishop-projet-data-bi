@@ -100,7 +100,7 @@ CREATE MEMBER CURRENTCUBE.[Measures].[CA Reconnu A-1] AS
 CREATE MEMBER CURRENTCUBE.[Measures].[Evolution CA Reconnu] AS
     IIF(IsEmpty([Measures].[CA Reconnu TTC]) OR IsEmpty([Measures].[CA Reconnu A-1]) OR [Measures].[CA Reconnu A-1] = 0, NULL,
         ([Measures].[CA Reconnu TTC] - [Measures].[CA Reconnu A-1]) / [Measures].[CA Reconnu A-1]),
-    FORMAT_STRING = "0.0%", DISPLAY_FOLDER = 'KPI\Temps', VISIBLE = 1;
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'KPI\Temps', VISIBLE = 1;
 
 CREATE MEMBER CURRENTCUBE.[Measures].[CA Reconnu Cumul Annuel] AS
     Sum(PeriodsToDate([Date].[Calendrier].[Année], [Date].[Calendrier].CurrentMember),
