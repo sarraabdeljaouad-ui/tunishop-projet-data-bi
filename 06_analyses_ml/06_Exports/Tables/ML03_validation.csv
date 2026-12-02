@@ -1,7 +1,7 @@
 ﻿modele;AUC validation
-Gradient boosting (lent);0,8215088753308106
-Régression logistique (C=1);0,8213721603332156
-Régression logistique (C=0,1);0,8213101549332629
-Forêt aléatoire;0,8202888265912676
-Gradient boosting (rapide);0,8167791916831637
+Gradient boosting (lent);0,8219319474019471
+Régression logistique (C=1);0,8215877750848841
+Régression logistique (C=0,1);0,8215600041544955
+Forêt aléatoire;0,8202159891911794
+Gradient boosting (rapide);0,8185689679689286
 Règle « récence » (référence);0,8033886775732576

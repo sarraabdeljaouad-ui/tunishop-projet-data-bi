@@ -2459,7 +2459,94 @@
   ],
   "partage": null,
   "cle": [],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:54"
+ },
+ "ml03_cout_equite": {
+  "colonnes": [
+   [
+    "cle",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "AUC",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision",
+    "FLOAT",
+    true
+   ],
+   [
+    "rappel",
+    "FLOAT",
+    true
+   ],
+   [
+    "F1",
+    "FLOAT",
+    true
+   ],
+   [
+    "seuil",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "06_Exports/Tables/ML03_cout_equite.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "02/12/2026 17:54"
+ },
+ "ml03_equite": {
+  "colonnes": [
+   [
+    "variable",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "groupe",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "photos",
+    "INT",
+    true
+   ],
+   [
+    "taux_churn_reel",
+    "FLOAT",
+    true
+   ],
+   [
+    "AUC",
+    "FLOAT",
+    true
+   ],
+   [
+    "rappel",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 10,
+  "sources": [
+   "06_Exports/Tables/ML03_equite.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "02/12/2026 17:54"
  },
  "ml03_importance": {
   "colonnes": [
@@ -2474,13 +2561,13 @@
     true
    ]
   ],
-  "lignes": 30,
+  "lignes": 28,
   "sources": [
    "06_Exports/Tables/ML03_importance.csv"
   ],
   "partage": null,
   "cle": [],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:54"
  },
  "ml03_validation": {
   "colonnes": [
@@ -2501,7 +2588,33 @@
   ],
   "partage": null,
   "cle": [],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:53"
+ },
+ "ml04_coefficients_v3": {
+  "colonnes": [
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "pour 2025 (appris sur 2024)",
+    "FLOAT",
+    true
+   ],
+   [
+    "pour 2026 (appris sur 2025)",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "06_Exports/Tables/ML04_coefficients_v3.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "02/12/2026 17:56"
  },
  "ml04_erreur_par_volume": {
   "colonnes": [
@@ -2532,7 +2645,7 @@
   ],
   "partage": null,
   "cle": [],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:57"
  },
  "ml04_validation": {
   "colonnes": [
@@ -2553,7 +2666,7 @@
   ],
   "partage": null,
   "cle": [],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:56"
  },
  "ml04_wape_categories": {
   "colonnes": [
@@ -2579,7 +2692,7 @@
   ],
   "partage": null,
   "cle": [],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:56"
  },
  "ml06_par_transporteur": {
   "colonnes": [
@@ -2819,7 +2932,7 @@
   ],
   "partage": null,
   "cle": [],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:54"
  },
  "ml_metriques_demande": {
   "colonnes": [
@@ -2874,13 +2987,13 @@
     true
    ]
   ],
-  "lignes": 5,
+  "lignes": 6,
   "sources": [
    "06_Exports/Tables/ML_metriques_demande.csv"
   ],
   "partage": null,
   "cle": [],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:56"
  },
  "ml_metriques_retard": {
   "colonnes": [
@@ -3076,7 +3189,7 @@
    "client_sk",
    "date_observation"
   ],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:54"
  },
  "ml_pred_demande_2025": {
   "colonnes": [
@@ -3126,6 +3239,11 @@
     true
    ],
    [
+    "v2 corrigée du biais (v3)",
+    "FLOAT",
+    true
+   ],
+   [
     "prevision_retenue",
     "FLOAT",
     true
@@ -3140,7 +3258,7 @@
    "produit_id",
    "mois"
   ],
-  "publie_le": "20/11/2026 12:20"
+  "publie_le": "02/12/2026 17:57"
  },
  "ml_pred_retard_2025": {
   "colonnes": [
