@@ -1,6 +1,6 @@
 # TuniShop · Analyses & Machine Learning
 
-**Projet portfolio data / BI de bout en bout · Étape 7 · Sarra Abdeljaouad · version 1.6**
+**Projet portfolio data / BI de bout en bout · Étape 6 (numérotée 7 dans les documents de validation) · Sarra Abdeljaouad · version 1.6**
 
 TuniShop est une enseigne e-commerce tunisienne **fictive** ; toutes les données sont **synthétiques**.
 Cette étape transforme l'entrepôt de données (TuniShop_DWH) en décisions mesurées : exploration, data mining,

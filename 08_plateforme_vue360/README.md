@@ -17,7 +17,7 @@ Le code est dans deux dépôts séparés :
 | `conception/` | Organisation générale (ce que chaque page affiche) |
 | `maquettes/` | Maquettes des 9 écrans et leur explication |
 | `Streamlit/` | Documents de la version Streamlit (captures, inventaires des données, validation) |
-| `Validation Plateforme/` | Rapport de phase complet des deux versions et PV de recette global (étape 9 close) |
+| `Validation Plateforme/` | Rapport de phase complet des deux versions et PV de recette global (étape 8 du dépôt, numérotée 9 dans les documents : close) |
 | `HTML/` | Documents de la version HTML (captures, inventaires des données, validation) |
 
 ## Recette

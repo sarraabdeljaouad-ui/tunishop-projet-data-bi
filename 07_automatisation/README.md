@@ -1,5 +1,7 @@
 # TuniShop · Étape 7 : automatisation de la chaîne complète
 
+Les rapports et procès-verbaux de cette étape la numérotent 6 : elle a été réalisée avant les analyses et le ML. La correspondance des numéros est dans le README racine.
+
 Auteure : Sarra Abdeljaouad. Version 1.0 du 02/11/2026.
 
 ```
