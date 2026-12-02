@@ -36,7 +36,7 @@ Ce qui change depuis la version 1.1 : voir `CHANGELOG.md` et la section G (mise 
 | 21 | `03_Machine_Learning` | `06_Prediction_Retard_Livraison` | **avant le 05** : scores de retard (test 2025) |
 | 22 | `03_Machine_Learning` | `05_Evaluation_Modeles` | `Comparaison_Modeles.xlsx` (après 02, 03, 04 et 06) |
 | 23 | `03_Machine_Learning` | `08_Scoring_Actuel` | modèles de production (**v1.5** : retard réappris sur les 12 derniers mois ; **v1.5.1** : seuil d'alerte choisi sur la production rejouée), scores des clients actifs et des colis en transit, registre des modèles |
-| 24 | `03_Machine_Learning` | `09_Suivi_Modeles` | 171 indicateurs de suivi et alertes (`ana.ml_suivi`) ; **v1.5** : modèle de retard de production rejoué mois par mois, historique des exécutions (`ana.ml_suivi_historique`) |
+| 24 | `03_Machine_Learning` | `09_Suivi_Modeles` | 169 indicateurs de suivi et alertes (`ana.ml_suivi`, 171 avant la v1.6) ; **v1.5** : modèle de retard de production rejoué mois par mois, historique des exécutions (`ana.ml_suivi_historique`) |
 | 25 | `03_Machine_Learning` | `07_Publication_Resultats` | toutes les tables `ana` remplies et contrôlées, lignage et dictionnaire mis à jour (en dernier) |
 
 Raccourci : les étapes 7 à 25 se lancent d'un coup dans le terminal avec

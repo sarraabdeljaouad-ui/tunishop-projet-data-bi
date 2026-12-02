@@ -68,7 +68,7 @@ Dans SSMS : `EXEC TuniShop_ANALYTICS.ctl.usp_controler_publication;`
 | L6 | `client_sk` des scores du jour (`ml_scores_churn_actuels`) présents dans `bi.v_dim_client` | 0 orphelin |
 | L7 | `livraison_id` des colis en transit (`ml_scores_retard_en_cours`) présents dans `bi.v_fact_livraisons` | 0 orphelin |
 | L8 | `produit_id` de la demande prévue (`ml_scores_demande`) présents dans `bi.v_dim_produit` (version courante) | 0 orphelin |
-| H1 | lignes de la dernière exécution de l'historique du suivi = lignes de `ana.ml_suivi` (v1.5) | 171 pour 171 |
+| H1 | lignes de la dernière exécution de l'historique du suivi = lignes de `ana.ml_suivi` (v1.5) | 169 pour 169 (v1.6) |
 | N1 | lignes de chaque table = lignes notées au journal | OK partout |
 | P1 | chaque table du catalogue a été publiée | OK (INFO pour `ml_pred_ventes_2026`) |
 
