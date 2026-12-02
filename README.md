@@ -23,7 +23,7 @@ l'entrepôt de données, les cubes OLAP, les tableaux de bord, l'analyse, le mac
 
 ```mermaid
 flowchart LR
-    A[Fichiers bruts<br/>94 fichiers] -->|Python| B[(STG_RAW)]
+    A[Fichiers bruts<br/>92 fichiers + 2 du calendrier 2026] -->|Python| B[(STG_RAW)]
     B -->|procédures SQL<br/>MERGE| C[(STG_CLEAN)]
     C -->|MERGE| D[(STG_INTEGRATED)]
     D -->|SSIS| E[(TuniShop_DWH<br/>13 dimensions, 10 faits)]
@@ -41,19 +41,21 @@ flowchart LR
 
 ## Les étapes du projet
 
-| # | Étape | Technologies | Dossier |
-|---|---|---|---|
-| 0 | Cadrage, besoins métier, gouvernance des données, conception technique | Documentation, draw.io | [`00_cadrage_conception`](00_cadrage_conception) |
-| 1 | Staging en 3 couches (RAW, CLEAN, INTEGRATED), incrémental, journal des rejets | Python, T-SQL | [`01_staging`](01_staging) |
-| 2 | Entrepôt de données : 13 dimensions (dont SCD2), 10 faits, 23 vues `bi` | SQL Server, SSIS | [`02_dwh`](02_dwh) |
-| 3 | Modèle décisionnel : constellation, un schéma par fait | Conception | [`03_modele_decisionnel`](03_modele_decisionnel) |
-| 4 | Cubes OLAP : 6 cubes (Ventes, Stock, Achats, Livraisons, Marketing Clients, Direction) | SSAS multidimensionnel, MDX | [`04_cubes_ssas`](04_cubes_ssas) |
-| 5 | Tableaux de bord : 6 rapports Power BI, 2 tableaux de bord Tableau, comparaison N-1 | Power BI (PBIP, DAX), Tableau | [`05_tableaux_de_bord`](05_tableaux_de_bord) |
-| 6 | Analyses et ML : EDA, segmentation, text mining des avis, 4 modèles, tableau de bord de synthèse | Python, scikit-learn, Power BI | [`06_analyses_ml`](06_analyses_ml) |
-| 7 | Automatisation de la chaîne complète | SQL Server Agent, Airflow, Docker | [`07_automatisation`](07_automatisation) |
-| 8 | Plateforme de recherche vue 360 (client, produit, fournisseur, commande, transporteur) | Streamlit, HTML/JS | [`08_plateforme_vue360`](08_plateforme_vue360) |
+| # | Étape | Technologies | Dossier | N° dans les documents |
+|---|---|---|---|---|
+| 0 | Cadrage, besoins métier, gouvernance des données, conception technique | Documentation, draw.io | [`00_cadrage_conception`](00_cadrage_conception) | 0 |
+| 1 | Staging en 3 couches (RAW, CLEAN, INTEGRATED), incrémental, journal des rejets | Python, T-SQL | [`01_staging`](01_staging) | 1 |
+| 2 | Entrepôt de données : 13 dimensions (dont SCD2), 10 faits, 23 vues `bi` | SQL Server, SSIS | [`02_dwh`](02_dwh) | 2 |
+| 3 | Modèle décisionnel : constellation, un schéma par fait | Conception | [`03_modele_decisionnel`](03_modele_decisionnel) | 3 |
+| 4 | Cubes OLAP : 6 cubes (Ventes, Stock, Achats, Livraisons, Marketing Clients, Direction) | SSAS multidimensionnel, MDX | [`04_cubes_ssas`](04_cubes_ssas) | 4 |
+| 5 | Tableaux de bord : 6 rapports Power BI, 2 tableaux de bord Tableau, comparaison N-1 | Power BI (PBIP, DAX), Tableau | [`05_tableaux_de_bord`](05_tableaux_de_bord) | 5 |
+| 6 | Analyses et ML : EDA, segmentation, text mining des avis, 4 modèles, tableau de bord de synthèse | Python, scikit-learn, Power BI | [`06_analyses_ml`](06_analyses_ml) | 7 |
+| 7 | Automatisation de la chaîne complète | SQL Server Agent, Airflow, Docker | [`07_automatisation`](07_automatisation) | 6 |
+| 8 | Plateforme de recherche vue 360 (client, produit, fournisseur, commande, transporteur) | Streamlit, HTML/JS | [`08_plateforme_vue360`](08_plateforme_vue360) | 9 |
 
 Chaque étape a été recettée : rapport de validation, contrôles chiffrés (Excel) et procès-verbal (dossiers `validation/`).
+
+Les rapports et procès-verbaux numérotent les étapes dans l'ordre où elles ont été réalisées : l'automatisation (étape 6 dans les documents) a été faite avant les analyses et le ML (étape 7), et la plateforme vue 360 porte le numéro 9. Les dossiers du dépôt suivent l'ordre de la chaîne de données. La dernière colonne du tableau donne la correspondance.
 
 ### Aperçu
 
@@ -92,7 +94,7 @@ Prérequis : Windows, SQL Server 2019 Developer (moteur + Agent + SSAS multidime
 Visual Studio avec les extensions SSIS et SSAS, Python 3.10+, ODBC Driver 17 ou 18, Power BI Desktop, Tableau Desktop.
 Docker Desktop seulement pour le mode Airflow.
 
-1. Données : elles sont dans [`data/`](data) (22 tables, 568 525 lignes, 94 fichiers sources). Mode d'emploi dans [`data/README.md`](data/README.md).
+1. Données : elles sont dans [`data/`](data) (22 tables, 568 525 lignes, 94 fichiers sources : les 92 fichiers bruts livrés, plus 2 ajoutés pour le calendrier 2026). Mode d'emploi dans [`data/README.md`](data/README.md).
 2. Suivre les README dans l'ordre des dossiers `01` à `07`.
 3. Aucun mot de passe n'est stocké dans ce dépôt : authentification Windows, ou variable d'environnement `TUNISHOP_MDP`.
 
