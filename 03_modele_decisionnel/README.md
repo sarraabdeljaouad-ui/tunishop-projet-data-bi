@@ -20,4 +20,8 @@ Ventes, commandes, paiements, livraisons, remboursements, avis, marketing quotid
 
 ## De la conception à la réalisation
 
-Le dossier de conception (version 1.0 du 22/10/2026) visait un modèle SSAS Tabular unique, avec des rôles de sécurité. Le modèle a été réalisé en SSAS multidimensionnel, sous la forme de 6 cubes qui reprennent ces faits et ces dimensions : voir [`04_cubes_ssas`](../04_cubes_ssas). Les rôles de sécurité n'ont pas été créés : la diffusion se fait dans Power BI Desktop, pour un seul utilisateur (décision D-21 du registre de suivi, dans `00_cadrage_conception/02_organisation_pilotage`).
+Le dossier de conception (version 1.0 du 22/10/2026) visait un modèle SSAS Tabular unique, avec des rôles de sécurité. Le modèle a été réalisé en SSAS multidimensionnel, sous la forme de 6 cubes qui reprennent ces faits et ces dimensions : voir [`04_cubes_ssas`](../04_cubes_ssas).
+
+Pourquoi ce changement (décision D-29 du registre de suivi) :
+- **Multidimensionnel plutôt que Tabular** : montrer le MDX et les cubes OLAP, en plus du DAX utilisé dans Power BI. Ce mode est aussi celui du guide de construction suivi pour les cubes.
+- **Un cube par domaine métier** (Ventes, Stock, Achats, Livraisons, Marketing Clients) : plus lisible, et chaque cube alimente un tableau de bord. Un rapport Power BI connecté en direct ne lit qu'un seul cube multidimensionnel : le tableau de bord de direction a donc son propre cube, Direction (décision D-19). Les rôles de sécurité n'ont pas été créés : la diffusion se fait dans Power BI Desktop, pour un seul utilisateur (décision D-21 du registre de suivi, dans `00_cadrage_conception/02_organisation_pilotage`).
