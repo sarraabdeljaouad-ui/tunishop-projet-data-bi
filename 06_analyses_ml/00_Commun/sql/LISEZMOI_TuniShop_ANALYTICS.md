@@ -7,7 +7,7 @@ Auteure : Sarra Abdeljaouad
 ```
 TuniShop_DWH (vues bi, lecture seule) ──► notebooks Python ──► fichiers (CSV / Parquet, comme avant)
         ▲                                          └────────► TuniShop_ANALYTICS
-        │                                                       ├── ana : 88 tables de résultats
+        │                                                       ├── ana : 91 tables de résultats
         └──── jointures (TuniShop_DWH.bi.v_...) ◄──────────────┤ pbi : 24 vues pour Power BI
                                                                 └── ctl : journal, catalogue, contrôles
 TuniShop_ADMIN.audit.v_publication_analytics ──lit──► ctl.journal_publication   (facultatif)

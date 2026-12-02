@@ -35,7 +35,6 @@ obj/
 !07_automatisation/mode_b_airflow_docker/logs/.gitkeep
 
 # Notes personnelles et fichiers temporaires Office
-+*.txt
 ~$*
 *.tmp
 *.log

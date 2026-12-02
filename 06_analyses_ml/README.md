@@ -13,7 +13,7 @@ Staging (3 bases) ──► TuniShop_DWH (23 vues bi, lecture seule)
               20 notebooks Python (EDA ▸ data mining ▸ text mining ▸ ML ▸ scores ▸ suivi)
                           │                    │
                           ▼                    ▼
-              fichiers CSV / Parquet     TuniShop_ANALYTICS (88 tables ana, 24 vues pbi, contrôles ctl)
+              fichiers CSV / Parquet     TuniShop_ANALYTICS (91 tables ana, 24 vues pbi, contrôles ctl)
                                                │
                                                ▼
                                    Power BI TuniShop_Analyse_ML (7 pages)
