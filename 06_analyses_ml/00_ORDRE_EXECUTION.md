@@ -10,7 +10,7 @@ Ce qui change depuis la version 1.1 : voir `CHANGELOG.md` et la section G (mise 
 | 1 | Terminal VS Code | `pip install -r 00_Commun/requirements.txt` | bibliothèques installées |
 | 2 | SSMS (`localhost`), F5 | `00_Commun/sql/01_Creer_base_TuniShop_ANALYTICS.sql` | « Étape 01 terminée » |
 | 3 | SSMS, F5 | `00_Commun/sql/02_Tables_ana.sql` | « Étape 02 terminée : 82 tables… » |
-| 4 | SSMS, F5 | `00_Commun/sql/03_Vues_pbi_Power_BI.sql` | « Étape 03 terminée » (18 vues `pbi`) |
+| 4 | SSMS, F5 | `00_Commun/sql/03_Vues_pbi_Power_BI.sql` | « Étape 03 terminée » (20 vues `pbi` ; 24 avec les 4 vues du text mining) |
 | 5 | SSMS, F5 | `00_Commun/sql/04_Controles_TuniShop_ANALYTICS.sql` | lignes P1 en INFO (tables encore vides : normal) |
 | 6 | SSMS, F5 | `00_Commun/sql/05_Droits_TuniShop_ANALYTICS.sql` | **seulement** si un autre compte que le tien lance les notebooks ou lit Power BI |
 
