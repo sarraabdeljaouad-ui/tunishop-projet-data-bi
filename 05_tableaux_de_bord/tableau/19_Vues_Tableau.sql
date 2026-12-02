@@ -189,7 +189,7 @@ GROUP BY annee ORDER BY annee;
 SELECT COALESCE(CAST(annee AS NVARCHAR(10)), N'Total') AS periode,
        CAST(SUM(ca_commande_ttc) AS DECIMAL(18,3)) AS [CA Commande TTC (18 301 310,240 · 4 048 898,725 · 5 887 757,775 · 8 364 653,740)],
        SUM(nb_commandes) AS [Commandes Passees (66 268 · 15 063 · 21 170 · 30 035)],
-       CAST(SUM(ca_reconnu_ttc) - SUM(rembourse_reconnu_ttc) AS DECIMAL(18,3)) AS [CA Net TTC (14 634 897,902 · 3 205 616,812 · 4 708 825,603 · 6 720 455,487)],
+       CAST(SUM(ca_reconnu_ttc) - SUM(rembourse_reconnu_ttc) AS DECIMAL(18,3)) AS [CA Net TTC hors gestes, D-28 (14 637 457,902 · 3 206 026,812 · 4 709 705,603 · 6 721 725,487)],
        CAST(1.0 * SUM(nb_articles_reconnus) / NULLIF(SUM(nb_cmd_reconnues), 0) AS DECIMAL(9,3)) AS [Articles/cmd (2,579 · 2,517 · 2,547 · 2,633)],
        CAST(100.0 * SUM(remise_promo_reconnue_ttc) / NULLIF(SUM(brut_reconnu_ttc), 0) AS DECIMAL(9,2)) AS [Remise % (1,75 · 1,60 · 1,74 · 1,82)],
        CAST(100.0 * SUM(nb_cmd_application) / NULLIF(SUM(nb_commandes), 0) AS DECIMAL(9,2)) AS [Part appli % (40,82 · 32,42 · 39,18 · 46,19)],

@@ -150,6 +150,9 @@ def preparer(v: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
            .merge(produit[["produit_sk", "produit_id", "categorie"]], on="produit_sk", how="left"))
     rmb["annee"] = _annee(rmb["date_demande_sk"])
     rmb["est_rembourse"] = rmb["statut"].eq("rembourse")
+    # Gestes commerciaux remboursés, par commande : non déduits du CA net (RG-06, décision D-28)
+    _gestes = rmb[rmb["est_rembourse"] & rmb["type_remboursement"].eq("geste_commercial")]
+    cmd["gestes_ttc"] = cmd["commande_id"].map(_gestes.groupby("commande_id")["montant_rembourse_ttc"].sum()).fillna(0)
 
     # Lignes retournées : retour accepté ou en cours (statut <> refuse), relié par commande + produit
     retours = rmb[rmb["type_remboursement"].eq("retour") & rmb["statut"].ne("refuse") & rmb["produit_id"].notna()]
@@ -301,15 +304,15 @@ CATALOGUE: list[KPI] = [
         "bi.v_fact_commandes + v_dim_statut_commande", "nb", "↑", "Direction / Ventes",
         ["cmd"], lambda d: len(_aboutie(d)), "len(cmd[cmd.est_aboutie])",
         f"Commandes reconnues = CALCULATE ( COUNTROWS ( v_fact_commandes ), {F_ABOUTIE} )", ["canal", "region"]),
-    KPI("V05", "Ventes", "Remboursé TTC (sur CA reconnu)", "Montant effectivement remboursé sur les commandes abouties.",
-        "Remboursements au statut 'rembourse' uniquement (déjà agrégés par commande dans montant_rembourse_ttc) ; "
-        "daté par la date de la commande.", "bi.v_fact_commandes", "DT", "↓", "Direction / SAV",
-        ["cmd"], lambda d: _aboutie(d)["montant_rembourse_ttc"].sum(),
-        "cmd[cmd.est_aboutie].montant_rembourse_ttc.sum()",
-        f"Remboursé TTC = CALCULATE ( SUM ( v_fact_commandes[montant_rembourse_ttc] ), {F_ABOUTIE} )", [], 1.0),
+    KPI("V05", "Ventes", "Remboursé TTC (sur CA reconnu)", "Montant effectivement remboursé sur les commandes abouties, hors gestes commerciaux.",
+        "Remboursements au statut 'rembourse' (déjà agrégés par commande dans montant_rembourse_ttc), moins les gestes "
+        "commerciaux, versés en bons d'achat (RG-06, D-28) ; daté par la date de la commande.", "bi.v_fact_commandes + bi.v_fact_remboursements", "DT", "↓", "Direction / SAV",
+        ["cmd"], lambda d: (_aboutie(d)["montant_rembourse_ttc"].fillna(0) - _aboutie(d)["gestes_ttc"]).sum(),
+        "(cmd[cmd.est_aboutie].montant_rembourse_ttc - cmd[cmd.est_aboutie].gestes_ttc).sum()",
+        f"Remboursé TTC = CALCULATE ( SUM ( v_fact_commandes[montant_rembourse_ttc] ), {F_ABOUTIE} ) moins les gestes commerciaux remboursés des mêmes commandes (RG-06)", [], 1.0),
     KPI("V06", "Ventes", "CA net TTC", "CA reconnu après remboursements.", "V03 − V05.",
         "bi.v_fact_commandes", "DT", "↑", "Direction",
-        ["cmd"], lambda d: _aboutie(d)["montant_total_ttc"].sum() - _aboutie(d)["montant_rembourse_ttc"].sum(),
+        ["cmd"], lambda d: _aboutie(d)["montant_total_ttc"].sum() - (_aboutie(d)["montant_rembourse_ttc"].fillna(0) - _aboutie(d)["gestes_ttc"]).sum(),
         "V03 - V05", "CA net TTC = [CA reconnu TTC] - [Remboursé TTC]", ["canal", "region"], 1.0),
     KPI("V07", "Ventes", "CA HT (produits)", "Chiffre d'affaires HT des lignes de produits des commandes abouties.",
         "Grain ligne ; hors frais de livraison et hors remise coupon (portée par la commande).",

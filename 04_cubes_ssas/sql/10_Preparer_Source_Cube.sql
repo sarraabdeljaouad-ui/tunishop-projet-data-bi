@@ -96,13 +96,21 @@ SELECT ligne_id, commande_id, date_commande_sk, client_sk, produit_sk, geographi
        cout_achat_ht, marge_brute_ht
 FROM bi.v_fact_ventes;
 GO
+/* Montant remboursé hors gestes commerciaux (RG-06, décision D-28) : les gestes, versés en bons d'achat,
+   ne sont pas déduits du CA net. La colonne garde son nom : le cube n'est pas modifié, seulement retraité. */
 CREATE OR ALTER VIEW olap.v_fact_commandes AS
-SELECT commande_id, date_commande_sk, date_livraison_sk, client_sk, geographie_sk, entrepot_sk, canal_sk,
-       campagne_sk, coupon_sk, mode_paiement_sk, statut_commande_sk,
-       1 AS nb_commandes, nb_articles, sous_total_ttc, remise_coupon_ttc, frais_livraison_ttc, montant_total_ttc,
-       cout_achat_ht, cout_transport_ht, montant_rembourse_ttc,
-       CAST(est_premiere_commande AS INT) AS nb_premieres_commandes
-FROM bi.v_fact_commandes;
+SELECT c.commande_id, c.date_commande_sk, c.date_livraison_sk, c.client_sk, c.geographie_sk, c.entrepot_sk, c.canal_sk,
+       c.campagne_sk, c.coupon_sk, c.mode_paiement_sk, c.statut_commande_sk,
+       1 AS nb_commandes, c.nb_articles, c.sous_total_ttc, c.remise_coupon_ttc, c.frais_livraison_ttc, c.montant_total_ttc,
+       c.cout_achat_ht, c.cout_transport_ht,
+       c.montant_rembourse_ttc - ISNULL(g.gestes_ttc, 0) AS montant_rembourse_ttc,
+       CAST(c.est_premiere_commande AS INT) AS nb_premieres_commandes
+FROM bi.v_fact_commandes c
+OUTER APPLY (SELECT SUM(r.montant_rembourse_ttc) AS gestes_ttc
+             FROM bi.v_fact_remboursements r
+             JOIN bi.v_dim_motif_retour m ON m.motif_retour_sk = r.motif_retour_sk
+             WHERE r.commande_id = c.commande_id AND r.statut = 'rembourse'
+               AND m.type_remboursement = 'geste_commercial') g;
 GO
 CREATE OR ALTER VIEW olap.v_fact_paiements AS
 SELECT paiement_id, commande_id, date_paiement_sk, client_sk, mode_paiement_sk,
