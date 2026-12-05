@@ -1,3 +1,5 @@
+﻿-- TuniShop : supprime le DWH et les 3 bases de staging pour repartir de zéro.
+-- TuniShop_ADMIN (historique d'audit) est conservée.
 
 USE master;
 GO
@@ -12,8 +14,8 @@ BEGIN
 END;
 GO
 
--- 2. Supprimer le staging int�gr�
-IF DB_ID('TuniShop_Stg_Integ') IS NOT NULL
+-- 2. Supprimer le staging intégré
+IF DB_ID('TuniShop_STG_INTEGRATED') IS NOT NULL
 BEGIN
     ALTER DATABASE [TuniShop_STG_INTEGRATED]
     SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
@@ -22,8 +24,8 @@ BEGIN
 END;
 GO
 
--- 3. Supprimer le staging nettoy�
-IF DB_ID('TuniShop_Stg_Clean') IS NOT NULL
+-- 3. Supprimer le staging nettoyé
+IF DB_ID('TuniShop_STG_CLEAN') IS NOT NULL
 BEGIN
     ALTER DATABASE [TuniShop_STG_CLEAN]
     SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
@@ -33,7 +35,7 @@ END;
 GO
 
 -- 4. Supprimer le staging brut
-IF DB_ID('TuniShop_Stg_Raw') IS NOT NULL
+IF DB_ID('TuniShop_STG_RAW') IS NOT NULL
 BEGIN
     ALTER DATABASE [TuniShop_STG_RAW]
     SET SINGLE_USER WITH ROLLBACK IMMEDIATE;

@@ -1,6 +1,6 @@
 ﻿/* =====================================================================
    Projet      : TuniShop — Data Warehouse e-commerce (portfolio)
-   Script      : 04b_Journal_Rejets.sql
+   Script      : 05_Journal_Rejets.sql
    Objet       : Journal des rejets dans la base de contrôle TuniShop_ADMIN : catalogue des règles qualité, volumes attendus par règle et par niveau, vues de détail, de synthèse (constaté vs attendu) et de bilan par lot.
    Cible       : Microsoft SQL Server 2019+ (SSMS) — compatibilité 150
    Exécution   : SSMS, mode SQLCMD inutile ; exécuter en entier (F5)

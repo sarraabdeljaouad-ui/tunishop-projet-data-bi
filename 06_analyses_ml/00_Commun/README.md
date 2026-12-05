@@ -1,11 +1,13 @@
-# TuniShop — Étape 7 : analyse de données (EDA, data mining, machine learning)
+# TuniShop · Étape 6 : analyse de données (EDA, data mining, machine learning)
+
+Étape 6 du dépôt, numérotée 7 dans les documents de validation (correspondance dans le README racine).
 
 Auteure : Sarra Abdeljaouad · Source : **TuniShop_DWH, lecture directe des 23 vues `bi`** (SQL Server)
 
 ## Arborescence
 
 ```
-TuniShop_Etape7_Analyse/
+06_analyses_ml/
 ├── 00_Commun/                    code commun + installation
 │   ├── tunishop_analytics/       module Python partagé par tous les notebooks
 │   │   ├── __init__.py
@@ -16,8 +18,10 @@ TuniShop_Etape7_Analyse/
 │   │   ├── features.py           tables de variables, RFM, paniers, dictionnaire et lignage
 │   │   ├── publication.py        copie de chaque résultat dans la base SQL TuniShop_ANALYTICS
 │   │   ├── modeles.py            fiches d'identité et registre des modèles (v1.2)
+│   │   ├── suivi.py              suivi des modèles de production dans le temps (v1.5)
+│   │   ├── texte.py              text mining des avis clients (v1.4)
 │   │   └── documentation.py      lignage et dictionnaire des tables ana, vues pbi et mesures DAX (v1.2)
-│   ├── sql/                      7 scripts SSMS de la base TuniShop_ANALYTICS + LISEZMOI
+│   ├── sql/                      10 scripts SSMS de la base TuniShop_ANALYTICS (01 à 09b) + LISEZMOI
 │   ├── executer_analyse.py       exécute tous les notebooks dans l'ordre (job SQL Agent) + journal
 │   ├── figer_versions.py         écrit requirements-lock.txt (versions exactes du poste)
 │   ├── docs/                     documentation technique du module (pdoc, index.html)
@@ -26,15 +30,15 @@ TuniShop_Etape7_Analyse/
 │   ├── requirements-dev.txt      pytest, pdoc, nbstripout
 │   └── README.md
 ├── 01_EDA/                       6 notebooks d'analyse exploratoire
-├── 02_Data_Mining/               phase 2
-├── 03_Machine_Learning/          phase 3
+├── 02_Data_Mining/               5 notebooks : RFM, clustering, associations, comportement d'achat, text mining
+├── 03_Machine_Learning/          9 notebooks : préparation, 4 modèles, évaluation, scores, suivi, publication
 ├── 04_Livrables/                 rapports PDF et Excel par phase
 ├── 05_Data/
 │   ├── features/                 clients, commandes, produits_mois, expeditions (.parquet)
 │   └── metadata/                 Dictionnaire_Variables.xlsx, Data_Lineage.xlsx
 ├── 06_Exports/                   Figures, Tables, Modeles (+ fiches/), Predictions, Journaux
 ├── 07_PowerBI/                   projet Power BI TuniShop_Analyse_ML.pbip
-├── tests/                        28 tests pytest
+├── tests/                        81 tests pytest
 ├── CHANGELOG.md                  journal des versions
 └── 00_ORDRE_EXECUTION.md         ordre complet, numéroté
 ```
@@ -49,7 +53,7 @@ et les tableaux de bord.
 2. Si ton serveur ne s'appelle pas `localhost`, change `SERVEUR` en haut de `00_Commun/tunishop_analytics/config.py`
    (exemple : `SERVEUR = r"localhost\SQLEXPRESS"`).
 3. Dans le terminal de VS Code : `pip install -r 00_Commun/requirements.txt`
-4. Ouvre le dossier `TuniShop_Etape7_Analyse` dans VS Code (Fichier → Ouvrir le dossier).
+4. Ouvre le dossier `06_analyses_ml` dans VS Code (Fichier → Ouvrir le dossier).
 
 Chaque notebook commence par `sys.path.insert(0, "../00_Commun")` : il doit rester dans son dossier
 (01_EDA, 02_Data_Mining ou 03_Machine_Learning) pour trouver le module.
@@ -65,7 +69,7 @@ Chaque notebook commence par `sys.path.insert(0, "../00_Commun")` : il doit rest
 | 5 | `05_EDA_Stock_Logistics` | Q13, Q14, Q19, Q20, Q21 |
 | 6 | `06_EDA_Marketing_Finance` | Q10, Q11, Q12, Q17 |
 
-Les numéros Q1 à Q21 sont ceux du `Plan_Analyse_EDA.xlsx` (dossier 01_Cadrage_EDA). Chaque notebook enregistre
+Les numéros Q1 à Q21 sont les 21 questions du plan d'analyse EDA. Chaque notebook enregistre
 ses figures dans `06_Exports/Figures` et ses tableaux dans `06_Exports/Tables`.
 
 ## Livrables de la phase 1
@@ -87,9 +91,10 @@ requête SQL directe sur les vues du DWH ; `RECONSTRUIRE = True` reconstruit la 
 | 2 | `02_Clustering_Clients` (après le 1) | `05_Data/features/clusters_clients.parquet`, `06_Exports/Modeles/clustering_kmeans.joblib` |
 | 3 | `03_Association_Produits` | `06_Exports/Modeles/regles_association.parquet`, `articles_populaires.json` |
 | 4 | `04_Analyse_Comportement_Achat` | facteurs de rachat et rythme d'achat (`06_Exports/Tables/DM04_*`) |
+| 5 | `05_Text_Mining_Avis` (v1.4) | thèmes, langue (dont derja en arabizi), polarité des avis, confrontation aux faits (4 tables `ana.tm_*`) |
 
 Livrables : `04_Livrables/Data_Mining/Rapport_Segmentation.pdf` (RFM, clustering, comportement d'achat) et
-`Rapport_Associations.pdf`, datés du 19/11/2026.
+`Rapport_Associations.pdf`, datés du 19/11/2026, et `Rapport_Text_Mining_Avis.pdf` (v1.4).
 
 `segments_rfm.parquet` et `clusters_clients.parquet` ne figurent pas dans l'arborescence de départ de `05_Data/features` :
 ce sont les variables produites par le data mining pour le modèle de churn.
@@ -129,8 +134,8 @@ Pour travailler sans la base : `PUBLIER_SQL = False` dans `config.py`.
 Aucun mot de passe dans le code : authentification Windows. En authentification SQL, le mot de passe est lu
 dans la variable d'environnement `TUNISHOP_MDP`.
 
-## Tests et documentation (v1.2)
+## Tests et documentation
 
-- Tests : `pip install -r 00_Commun/requirements-dev.txt`, puis `python -m pytest -q tests` (28 tests ; base SQLite temporaire, aucun accès au DWH).
+- Tests : `pip install -r 00_Commun/requirements-dev.txt`, puis `python -m pytest -q tests` (81 tests : 28 du socle, 43 du text mining en v1.4, 10 du suivi en v1.5 et 1.5.1 ; base SQLite temporaire, aucun accès au DWH).
 - Documentation du module : ouvrir `00_Commun/docs/index.html` ; pour la régénérer : `pdoc -o 00_Commun/docs 00_Commun/tunishop_analytics`.
 - Exploitation : `04_Livrables/Exploitation/Guide_Exploitation_Phase_Analyse.pdf`.

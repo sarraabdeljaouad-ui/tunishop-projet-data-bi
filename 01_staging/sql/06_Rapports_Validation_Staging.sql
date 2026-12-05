@@ -1,6 +1,6 @@
 ﻿/* =====================================================================
    Projet      : TuniShop — Data Warehouse e-commerce (portfolio)
-   Script      : 04c_Rapports_Validation_Staging.sql
+   Script      : 06_Rapports_Validation_Staging.sql
    Objet       : Rapports de validation du staging dans TuniShop_ADMIN : (1) validation de STG_RAW (fichiers, volumes, anomalies techniques, décision), (2) qualité avant/après, (3) exactitude par rapport à donnees_reference, (4) décision de fin de phase.
    Cible       : Microsoft SQL Server 2019+ (SSMS) — compatibilité 150
    Exécution   : SSMS, mode SQLCMD inutile ; exécuter en entier (F5)
@@ -8,7 +8,7 @@
    ===================================================================== */
 SET NOCOUNT ON;
 GO
-/* Prérequis : 01 à 04b exécutés, un lot complet chargé.
+/* Prérequis : 01 à 05 exécutés, un lot complet chargé.
    Pour la comparaison avec la référence : charger d'abord donnees_reference dans le schéma ref
    (python tunishop_pipeline.py reference --dossier-ref <chemin\donnees_reference>).
    Relançable sans perte (CREATE si absent, MERGE des données de référence, CREATE OR ALTER des vues et procédures).

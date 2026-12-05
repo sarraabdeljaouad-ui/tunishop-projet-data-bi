@@ -2,7 +2,8 @@
    TuniShop — Automatisation A01. Création du job SQL Server Agent « TuniShop - Chaine complete »
    =====================================================================================
    Auteure   : Sarra Abdeljaouad
-   Version   : 1.3 (05/11/2026 : staging « tout --forcer » ; cubes et leur journal sortis du package DWH_02)
+   Version   : 1.4 (05/12/2026 : chemins alignés sur l'arborescence du dépôt GitHub)
+               1.3 (05/11/2026 : staging « tout --forcer » ; cubes et leur journal sortis du package DWH_02)
    À lancer  : dans SSMS, connecté au moteur de base de données localhost (ABDELJAOUAD),
                l'instance qui porte les bases TuniShop et SQL Server Agent.
                localhost\DEV n'est que l'instance SSAS : seule l'étape 03 Cubes la vise.
@@ -52,11 +53,11 @@ DECLARE @proxy          SYSNAME       = N'Proxy_TuniShop';
 DECLARE @python         NVARCHAR(400) = N'C:\chemin\vers\python.exe';
 -- Staging : dossier de travail du script + chemin complet du script
 DECLARE @racine_projet  NVARCHAR(400) = N'C:\chemin\vers\tunishop-projet-data-bi';
-DECLARE @dossier_stg    NVARCHAR(400) = @racine_projet + N'\1-Staging';
-DECLARE @script_stg     NVARCHAR(400) = @dossier_stg + N'\1-tunishop_pipeline.py';
+DECLARE @dossier_stg    NVARCHAR(400) = @racine_projet + N'\01_staging\python';
+DECLARE @script_stg     NVARCHAR(400) = @dossier_stg + N'\tunishop_pipeline.py';   -- lit ..\..\data\donnees_brutes par défaut
 DECLARE @args_stg       NVARCHAR(200) = N'tout --forcer';   -- fichiers -> RAW -> CLEAN -> INTEGRATED ; clôture un lot resté EN_COURS
 -- DWH : les deux packages SSIS, lancés dans cet ordre (dimensions puis faits)
-DECLARE @dossier_ssis   NVARCHAR(400) = @racine_projet + N'\2-DWH\TuniShop_DWH_SSIS\TuniShop_DWH_SSIS';
+DECLARE @dossier_ssis   NVARCHAR(400) = @racine_projet + N'\02_dwh\ssis\TuniShop_DWH_SSIS';
 DECLARE @pkg_dim        NVARCHAR(400) = @dossier_ssis + N'\DWH_01_Chargement_Dimensions.dtsx';
 DECLARE @pkg_faits      NVARCHAR(400) = @dossier_ssis + N'\DWH_02_Chargement_Faits.dtsx';
 -- Cubes : instance et base SSAS

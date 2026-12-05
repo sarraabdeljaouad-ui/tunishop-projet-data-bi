@@ -15,7 +15,7 @@ TuniShop_STG_INTEGRATED (vues integ.v_*) ──► TuniShop_DWH (dw : 13 dimensi
 | `ssis/TuniShop_DWH_SSIS/DWH_02_Chargement_Faits.dtsx` | Package SSIS : les 10 faits, puis contrôles qualité et clôture du lot |
 
 ## 1. Prérequis
-Kit Étape 2 exécuté (scripts 01 à 04) **et** staging chargé (`tunishop_pipeline.py tout`) : le DWH lit les vues `integ.v_*`.
+Étape 1 exécutée ([`01_staging`](../01_staging), scripts 01 à 04) **et** staging chargé (`tunishop_pipeline.py tout`) : le DWH lit les vues `integ.v_*`.
 
 ## 2. Créer le DWH (SSMS)
 1. `sql/01_Creation_DWH.sql`  ⚠️ recrée les tables du DWH : à exécuter une seule fois (ou pour repartir de zéro).
@@ -68,4 +68,15 @@ SELECT SUM(montant_ttc) FROM TuniShop_DWH.bi.v_fact_ventes WHERE est_ca_reconnu 
 ## 5. Si un package ne s'ouvre pas ou échoue
 - **Fournisseur OLE DB introuvable** : ouvrir `CM_ADMIN`, choisir *Microsoft OLE DB Driver for SQL Server* (ou *SQL Server Native Client*), base `TuniShop_ADMIN`.
 - **Version** : packages au format SSIS 2019+ (PackageFormatVersion 8). Si Visual Studio propose une mise à niveau, accepter.
-- Ces fichiers `.dtsx` ont été générés par programme et validés comme XML, **sans** avoir été ouverts dans Visual Studio : en cas de refus d'ouverture, envoyer le message d'erreur.
+- **Cubes** : la tâche « Traiter les cubes » a été retirée de `DWH_02_Chargement_Faits` le 05/11/2026. Le traitement des cubes est une étape dédiée du job SQL Server Agent (voir [`07_automatisation`](../07_automatisation)).
+
+## 6. Validation
+
+Phase validée sans réserve le 22/10/2026 (version 2.0), après exécution des packages SSIS depuis Visual Studio. La version 1.0 du même jour avait émis une réserve, levée le jour même : `est_ca_reconnu` incluait les commandes « expediee » (211 commandes) ; la procédure a été corrigée et le DWH rechargé.
+
+| Document | Contenu |
+|---|---|
+| `validation/01_Rapport_Validation/Rapport_Validation_DWH_v2.0.pdf` | Rapport de validation et captures |
+| `validation/02_Controles_Validation/Controles_Validation_DWH_v2.0.xlsx` | Contrôles chiffrés |
+| `validation/03_Validation_Finale/PV_Validation_DWH_v2.0.pdf` | Procès-verbal de validation |
+| `validation/04_Journaux_Techniques/Journal_Chargement_DWH.csv` | Journal des chargements |

@@ -27,6 +27,9 @@ donnees_brutes/ ──(Python)──► TuniShop_STG_RAW ──(procédures SQL)
 | `sql/02_Audit_Logs.sql` | Crée l'audit dans `TuniShop_ADMIN` : 6 tables, procédures de journalisation et de contrôle, 5 vues de supervision |
 | `sql/03_Procedures_CLEAN_INTEGRATED.sql` | 22 procédures `clean.usp_charger_*`, 22 procédures `integ.usp_integrer_*` et leurs orchestrateurs (règles qualité QR01 à QR49) |
 | `sql/04_Index_Complementaires.sql` | 8 index pour accélérer les procédures INTEGRATED et la supervision |
+| `sql/05_Journal_Rejets.sql` | Journal des rejets dans `TuniShop_ADMIN` : catalogue des règles qualité, volumes attendus par règle, vues de synthèse et de bilan par lot |
+| `sql/06_Rapports_Validation_Staging.sql` | Rapports de validation : fichiers et volumes RAW, qualité avant/après, exactitude par rapport à `donnees_reference`, décision de fin de phase |
+| `sql/07_Suppression_Bases.sql` | Supprime le DWH et les 3 bases de staging pour repartir de zéro (`TuniShop_ADMIN` est conservée) |
 | `python/tunishop_pipeline.py` | Script en ligne de commande : charge RAW, lance CLEAN et INTEGRATED, affiche le bilan |
 | `python/tunishop_pipeline.ipynb` | Même traitement en notebook Jupyter, pas à pas, avec tests de l'incrémental |
 | `python/requirements.txt` | Dépendances Python (`pandas`, `pyodbc`) |
@@ -43,6 +46,7 @@ Ouvrir chaque fichier et l'exécuter en entier (F5), **dans cet ordre** :
 2. `sql/02_Audit_Logs.sql`
 3. `sql/03_Procedures_CLEAN_INTEGRATED.sql`
 4. `sql/04_Index_Complementaires.sql` (peut aussi être exécuté après le chargement)
+5. `sql/05_Journal_Rejets.sql`, puis `sql/06_Rapports_Validation_Staging.sql` après un premier chargement complet (rapports de validation)
 
 > ⚠️ `01_Creation_Bases.sql` **recrée** les tables (DROP/CREATE) et efface leur contenu : l'exécuter une seule fois, à l'installation.
 > `03` (`CREATE OR ALTER`) et `04` (`IF NOT EXISTS`) peuvent être réexécutés sans perte de données.
@@ -116,7 +120,16 @@ SELECT * FROM TuniShop_ADMIN.audit.journal_erreur;                              
 | `Un lot est déjà en cours` | ajouter `--forcer` (ou `FORCER = True` dans le notebook) |
 | Erreur dans une procédure | voir `audit.journal_erreur` (procédure et ligne), corriger, réexécuter `03`, relancer `clean` ou `integ` |
 
-Ces scripts ont été validés (syntaxe, simulation) sans exécution sur un vrai SQL Server : noter chaque correction dans le journal de bord du projet.
+## 10. Validation
 
-## 10. Étape suivante
-Partie 3 — `TuniShop_Etape3_DWH` : création du DWH (`05`, `06`) et packages SSIS de chargement des dimensions et des faits.
+Phase validée sans réserve le 21/10/2026, sur le lot n° 7 exécuté sur SQL Server (voir `validation/`) :
+
+| Document | Contenu |
+|---|---|
+| `validation/01_Rapport_Validation/Rapport_Validation_Staging.pdf` | Rapport de validation de la phase |
+| `validation/02_Controle_Qualite/Controle_Qualite_Staging.xlsx` | Contrôles chiffrés |
+| `validation/03_Proces_Verbal/PV_Validation_Staging.pdf` | Procès-verbal de validation |
+| `validation/captures/` | 21 captures d'exécution (pipeline, lots, rejets, preuve de l'incrémental) |
+
+## 11. Étape suivante
+[`02_dwh`](../02_dwh) : création du DWH (scripts `01` et `02`) et packages SSIS de chargement des dimensions et des faits.
