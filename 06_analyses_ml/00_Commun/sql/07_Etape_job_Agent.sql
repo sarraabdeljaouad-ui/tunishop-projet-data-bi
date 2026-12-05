@@ -46,7 +46,7 @@ DECLARE @nom_etape SYSNAME     = N'Analyse et publication (notebooks)';
 DECLARE @python NVARCHAR(400)  = N'C:\chemin\vers\python.exe'   -- À ADAPTER : « where python » dans PowerShell;
 DECLARE @racine NVARCHAR(400)  = N'C:\chemin\vers\tunishop-projet-data-bi\06_analyses_ml'   -- À ADAPTER : dossier du projet;
 DECLARE @proxy SYSNAME         = N'Proxy_TuniShop';
-DECLARE @dossier_logs NVARCHAR(400) = N'C:\TuniShop\6-Automatisation\Logs_Agent';
+DECLARE @dossier_logs NVARCHAR(400) = N'C:\TuniShop\Logs_Agent';
 DECLARE @profil NVARCHAR(400)  = N'C:\Users\<ton_utilisateur>';   -- À ADAPTER : profil Windows du compte du proxy
 
 DECLARE @job_id UNIQUEIDENTIFIER = (SELECT job_id FROM dbo.sysjobs WHERE name = @nom_job);
