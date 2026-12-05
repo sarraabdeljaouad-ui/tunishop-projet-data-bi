@@ -89,7 +89,7 @@ La chaîne complète (`python 00_Commun/executer_analyse.py` ou le job SQL Serve
 - **Double sortie** : chaque résultat est écrit en fichier et dans une table SQL (une transaction), contrôlée par `ctl.usp_controler_publication`.
 - **Production** : scores du jour (clients actifs, colis en transit), registre des modèles versionné ; le modèle de retard en production est réappris sur une fenêtre glissante de 12 mois, calibré par transporteur, avec un seuil d'alerte recalculé à chaque exécution sur la production rejouée (v1.5 et 1.5.1).
 - **Suivi** : 169 indicateurs (erreur, calibrage, PSI ; 171 jusqu'à la v1.5.3, genre et tranche d'âge retirés en v1.6), production rejouée mois par mois sur 2025 (12 mois, 26 alertes) et historique des exécutions dans `ana.ml_suivi_historique` (v1.5).
-- **Qualité** : 81 tests pytest, versions bornées et figées, journal d'exécution, Git + nbstripout, documentation pdoc.
+- **Qualité** : 81 tests pytest, versions bornées et figées, journal d'exécution, notebooks publiés avec leurs sorties, documentation pdoc.
 - **Sécurité** : aucun mot de passe dans le code (authentification Windows), lecture seule de l'entrepôt.
 
 ## Démarrer

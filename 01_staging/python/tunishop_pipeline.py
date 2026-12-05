@@ -413,12 +413,14 @@ def valider(sql: Sql, lot: int):
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="TuniShop : fichiers → STG_RAW → STG_CLEAN → STG_INTEGRATED")
     p.add_argument("commande", choices=["tester", "deployer", "raw", "clean", "integ", "bilan", "tout", "reference", "valider"])
-    p.add_argument("--dossier", default=os.environ.get("TUNISHOP_DOSSIER", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "donnees_brutes")), help="dossier donnees_brutes")    p.add_argument("--sql", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sql"), help="dossier des scripts .sql (deployer)")
+    p.add_argument("--dossier", default=os.environ.get("TUNISHOP_DOSSIER", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "donnees_brutes")), help="dossier donnees_brutes")
+    p.add_argument("--sql", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sql"), help="dossier des scripts .sql (deployer)")
     p.add_argument("--serveur", default=os.environ.get("TUNISHOP_SERVEUR", "localhost"), help=r"ex. localhost, .\SQLEXPRESS, MONPC\MSSQLSERVER01")
     p.add_argument("--auth", choices=["windows", "sql"], default="windows")
-    p.add_argument("--utilisateur", default=os.environ.get("TUNISHOP_UTILISATEUR", "Abdeljaouad"))
+    p.add_argument("--utilisateur", default=os.environ.get("TUNISHOP_UTILISATEUR"))
     p.add_argument("--pilote", help="nom exact du pilote ODBC (détecté automatiquement sinon)")
-    p.add_argument("--dossier-ref", default=os.environ.get("TUNISHOP_DOSSIER_REF", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "donnees_reference")), help="dossier donnees_reference (commande reference)")    p.add_argument("--lot", type=int, help="id_chargement (clean, integ, bilan)")
+    p.add_argument("--dossier-ref", default=os.environ.get("TUNISHOP_DOSSIER_REF", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "donnees_reference")), help="dossier donnees_reference (commande reference)")
+    p.add_argument("--lot", type=int, help="id_chargement (clean, integ, bilan)")
     p.add_argument("--simulation", action="store_true", help="raw : lit les fichiers sans rien écrire")
     p.add_argument("--suppression", choices=MODES_SUPPRESSION, default="marquer",
                    help="lignes disparues des fichiers : marquer (est_supprime = 1), supprimer ou ignorer")

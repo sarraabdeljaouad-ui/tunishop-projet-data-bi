@@ -27,7 +27,7 @@ Auteure : Sarra Abdeljaouad · Source : **TuniShop_DWH, lecture directe des 23 v
 │   ├── docs/                     documentation technique du module (pdoc, index.html)
 │   ├── tunishop_kpi.py           règles du dictionnaire des KPI (phase BI), utilisées par chargement
 │   ├── requirements.txt          bibliothèques (versions bornées)
-│   ├── requirements-dev.txt      pytest, pdoc, nbstripout
+│   ├── requirements-dev.txt      pytest, pdoc
 │   └── README.md
 ├── 01_EDA/                       6 notebooks d'analyse exploratoire
 ├── 02_Data_Mining/               5 notebooks : RFM, clustering, associations, comportement d'achat, text mining

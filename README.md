@@ -14,7 +14,9 @@ l'entrepôt de données, les cubes OLAP, les tableaux de bord, l'analyse, le mac
 |---|---|
 | La plateforme de recherche vue 360 (en ligne) | [tunishopsarraapps.streamlit.app](https://tunishopsarraapps.streamlit.app) |
 | La même plateforme en site statique | [Voir le site](https://sarraabdeljaouad-ui.github.io/Tunishop-plateforme-360-web/) |
-| Le projet en une page (PDF à jour) | [`docs/TuniShop_Synthese.pdf`](docs/TuniShop_Synthese.pdf) |
+| Le projet en une feuille recto verso (PDF à jour) | [`docs/TuniShop_Synthese.pdf`](docs/TuniShop_Synthese.pdf) |
+| Le résumé du projet, en une page | [`docs/TuniShop_Resume.pdf`](docs/TuniShop_Resume.pdf) |
+| Le rapport de projet complet (22 pages) | [`docs/TuniShop_Rapport_Projet.pdf`](docs/TuniShop_Rapport_Projet.pdf) |
 | Les résultats d'analyse et de ML | [`06_analyses_ml/04_Livrables/Phase_Analyse/Rapport_Final_Global_Phase_Analyse.pdf`](06_analyses_ml/04_Livrables/Phase_Analyse/Rapport_Final_Global_Phase_Analyse.pdf) |
 | Les tableaux de bord | [`05_tableaux_de_bord/validation/04_Captures`](05_tableaux_de_bord/validation/04_Captures) |
 | Le modèle de données | [`03_modele_decisionnel/schemas`](03_modele_decisionnel/schemas) |
@@ -94,7 +96,7 @@ Prérequis : Windows, SQL Server 2019 Developer (moteur + Agent + SSAS multidime
 Visual Studio avec les extensions SSIS et SSAS, Python 3.10+, ODBC Driver 17 ou 18, Power BI Desktop, Tableau Desktop.
 Docker Desktop seulement pour le mode Airflow.
 
-1. Données : elles sont dans [`data/`](data) (22 tables, 568 525 lignes, 94 fichiers sources : les 92 fichiers bruts livrés, plus 2 ajoutés pour le calendrier 2026). Mode d'emploi dans [`data/README.md`](data/README.md).
+1. Données : elles sont dans [`data/`](data) (22 tables, 568 525 lignes, 94 fichiers : les 92 fichiers bruts livrés, plus les lignes du calendrier 2026 et leur script de vérification). Mode d'emploi dans [`data/README.md`](data/README.md).
 2. Suivre les README dans l'ordre des dossiers `01` à `07`.
 3. Aucun mot de passe n'est stocké dans ce dépôt : authentification Windows, ou variable d'environnement `TUNISHOP_MDP`.
 
