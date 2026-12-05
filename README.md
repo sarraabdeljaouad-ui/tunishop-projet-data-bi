@@ -1,6 +1,6 @@
 # TuniShop · Projet data et BI de bout en bout
 
-**Sarra Abdeljaouad** · Data / BI  · [LinkedIn](https://www.linkedin.com/in/sarra-abdeljaouad-927282451/) · [Plateforme en ligne](https://tunishopsarraapps.streamlit.app)
+**Sarra Abdeljaouad** · Data / BI  · [LinkedIn](https://www.linkedin.com/in/sarra-abdeljaouad-927282451/) · Plateforme en ligne : [site](https://sarraabdeljaouad-ui.github.io/Tunishop-plateforme-360-web/) · [Streamlit](https://tunishopsarraapps.streamlit.app)
 
 TuniShop est une enseigne e-commerce tunisienne **fictive**. Toutes les données sont **synthétiques**.
 Ce dépôt montre la chaîne complète : des fichiers bruts jusqu'aux décisions, en passant par le staging,
@@ -12,8 +12,8 @@ l'entrepôt de données, les cubes OLAP, les tableaux de bord, l'analyse, le mac
 
 | Ce que tu veux voir | Où |
 |---|---|
-| La plateforme de recherche vue 360 (en ligne) | [tunishopsarraapps.streamlit.app](https://tunishopsarraapps.streamlit.app) |
-| La même plateforme en site statique | [Voir le site](https://sarraabdeljaouad-ui.github.io/Tunishop-plateforme-360-web/) |
+| La plateforme de recherche vue 360 (site en ligne, ouverture immédiate) | [Voir le site](https://sarraabdeljaouad-ui.github.io/Tunishop-plateforme-360-web/) |
+| La même plateforme en application Streamlit (peut demander une minute de réveil) | [tunishopsarraapps.streamlit.app](https://tunishopsarraapps.streamlit.app) |
 | Le projet en une feuille recto verso (PDF à jour) | [`docs/TuniShop_Synthese.pdf`](docs/TuniShop_Synthese.pdf) |
 | Le résumé du projet, en une page | [`docs/TuniShop_Resume.pdf`](docs/TuniShop_Resume.pdf) |
 | Le rapport de projet complet (22 pages) | [`docs/TuniShop_Rapport_Projet.pdf`](docs/TuniShop_Rapport_Projet.pdf) |
