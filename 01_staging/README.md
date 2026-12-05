@@ -60,8 +60,10 @@ Alternative sans SSMS : `python tunishop_pipeline.py deployer` (exécute 01, 02 
 ```bat
 cd python
 python tunishop_pipeline.py tester
-python tunishop_pipeline.py tout --dossier "C:\TuniShop\tunishop_dataset\donnees_brutes"
+python tunishop_pipeline.py tout
 ```
+
+Par défaut, le script lit les fichiers bruts du dépôt (`data/donnees_brutes`). S'ils sont ailleurs : `--dossier "C:\chemin\vers\donnees_brutes"`, ou la variable `TUNISHOP_DOSSIER`.
 
 | Option | Usage |
 |---|---|

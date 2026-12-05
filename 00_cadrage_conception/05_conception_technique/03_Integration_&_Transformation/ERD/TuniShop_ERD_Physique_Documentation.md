@@ -79,7 +79,7 @@ Les types de CLEAN/INTEG sont des choix SQL Server typés selon les colonnes et 
 7. Pour les dates du DWH, utiliser `YYYYMMDD` comme `DateKey`; une clé spéciale `0` peut représenter une date inconnue si la politique de chargement l'autorise.
 
 ## Fichier SQL
-Le script `TuniShop_ERD_Physique_SQLServer.sql` crée les schémas RAW/CLEAN/INTEG, les tables de suivi, les dimensions et les faits du DWH. Il est destiné à être revu et exécuté par lots, pas à être lancé aveuglément en production : les contraintes FK INTEG peuvent échouer si des orphelins subsistent.
+Le script de conception `TuniShop_ERD_Physique_SQLServer.sql`, prévu à ce stade, n'est pas publié. Les bases réellement construites sont créées par `01_staging/sql/01_Creation_Bases.sql` (RAW, CLEAN, INTEGRATED et audit) et `02_dwh/sql/01_Creation_DWH.sql` (dimensions et faits du DWH).
 
 
 ## ERD physique — relations INTEGRATED
