@@ -18,7 +18,7 @@ Deux points de suivi du PV final sont traités. Les modèles retenus ne changent
 
 - Gain d'AUC apporté par ces variables : -0,0002. Le modèle sans elles est confirmé.
 - Le seuil choisi sur la validation passe de 0,37 à 0,40 : un peu plus de précision, un peu moins de rappel, F1 stable.
-- Équité (test 2025) : AUC 0,817 (femmes) et 0,819 (hommes) ; de 0,804 (45-54 ans) à 0,829 (25-34 ans). Clients sans tranche d'âge (542 photos, surtout des professionnels) : rappel de 72 %, contre environ 90 % pour les autres, à suivre.
+- Équité (test 2025) : AUC 0,817 (femmes) et 0,819 (hommes) ; de 0,804 (45-54 ans) à 0,857 (moins de 25 ans, 143 photos seulement ; 0,829 pour les 25-34 ans). Clients sans tranche d'âge (542 photos, surtout des professionnels) : rappel de 72 %, contre environ 90 % pour les autres, à suivre.
 - Importance des variables : la récence domine toujours (0,242 de perte d'AUC) ; 28 variables au lieu de 30.
 - Scores du jour au 31/12/2025 : 5 779 clients en alerte sur 7 377 (78,3 %), contre 5 950 en v1.5.3 (seuil 0,40 au lieu de 0,37).
 

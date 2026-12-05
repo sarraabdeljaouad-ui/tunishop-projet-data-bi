@@ -34,7 +34,7 @@ La version 1.6 ne change pas ces résultats : le churn garde son AUC sans genre 
 - Data mining : 8 segments RFM (churn de 30 % pour les Champions à 90 % pour les Perdus), 4 groupes k-means.
 - Prévision : 10,37 M DT de CA TTC en 2026 (7,07 M DT en 2025).
 - Demande de l'année suivante (v1.3) : 74 702 unités prévues pour 595 produits, à lire comme un plancher (biais de −23,5 % sur 2025) ; sans réapprovisionnement, 224 produits épuisés dès le 1er trimestre 2026. La version corrigée (v1.6) ramène le biais à −6,8 % mais ne gagne pas produit par produit.
-- Équité (v1.6) : le genre et la tranche d'âge ne sont plus des variables du churn, sans perte de performance (AUC 0,8179 sans, 0,8177 avec). Le score reste aussi juste pour les femmes et les hommes (AUC 0,817 / 0,819) et selon l'âge (0,804 à 0,829).
+- Équité (v1.6) : le genre et la tranche d'âge ne sont plus des variables du churn, sans perte de performance (AUC 0,8179 sans, 0,8177 avec). Le score reste aussi juste pour les femmes et les hommes (AUC 0,817 / 0,819) et selon l'âge (0,804 à 0,857 ; le haut de la fourchette concerne les moins de 25 ans, 143 photos seulement).
 
 ## Version 1.6 (26/12/2026) : churn sans données personnelles, demande corrigée du biais
 
@@ -126,5 +126,5 @@ tests et documentation · protection des données (loi tunisienne 2004-63).
 ## Limites connues
 
 Retard de SahelLog : corrigé en v1.5 par la fenêtre glissante de 12 mois (37,3 % prévu pour 37,3 % réel) ; erreur forte sur les petits produits ;
-churn expliqué surtout par la récence ; rappel plus faible pour les clients professionnels (72 %) ; correction de la demande (v3) jugée sur le test 2025, faute de validation possible, et non retenue.
+churn expliqué surtout par la récence ; rappel plus faible pour les clients professionnels (69 %, contre 90 % pour les particuliers) ; correction de la demande (v3) jugée sur le test 2025, faute de validation possible, et non retenue.
 Détails dans le rapport final et les fiches modèles.
