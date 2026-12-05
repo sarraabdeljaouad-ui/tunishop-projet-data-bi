@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Configuration commune des tests : le module tunishop_analytics est dans 00_Commun.
 
-Lancement (depuis le dossier TuniShop_Etape7_Analyse) :  python -m pytest -q tests
+Lancement (depuis le dossier 06_analyses_ml) :  python -m pytest -q tests
 Les tests n'utilisent NI SQL Server NI les fichiers du projet : ils travaillent sur de petites
 données fabriquées et sur des bases SQLite temporaires. Ils durent quelques secondes.
 """

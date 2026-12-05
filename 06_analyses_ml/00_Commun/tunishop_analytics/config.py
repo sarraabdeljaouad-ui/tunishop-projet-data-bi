@@ -41,8 +41,8 @@ PUBLIER_SQL = True             # False = fichiers seulement (ex. tant que la bas
 # =====================================================================================
 # 2. Dossiers du projet
 # =====================================================================================
-# config.py est dans  TuniShop_Etape7_Analyse/00_Commun/tunishop_analytics/
-RACINE = Path(__file__).resolve().parents[2]            # TuniShop_Etape7_Analyse/
+# config.py est dans  06_analyses_ml/00_Commun/tunishop_analytics/
+RACINE = Path(__file__).resolve().parents[2]            # 06_analyses_ml/
 COMMUN = RACINE / "00_Commun"
 DOSSIER_FEATURES = RACINE / "05_Data" / "features"      # tables de variables (.parquet)
 DOSSIER_METADATA = RACINE / "05_Data" / "metadata"      # dictionnaire des variables, lignage

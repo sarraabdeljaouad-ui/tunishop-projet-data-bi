@@ -32,7 +32,7 @@ import time
 from pathlib import Path
 
 COMMUN = Path(__file__).resolve().parent              # 00_Commun/
-RACINE = COMMUN.parent                                # TuniShop_Etape7_Analyse/
+RACINE = COMMUN.parent                                # 06_analyses_ml/
 sys.path.insert(0, str(COMMUN))                       # chemin absolu : marche quel que soit le dossier courant
 JOURNAUX = RACINE / "06_Exports" / "Journaux"
 DEBUT = dt.datetime.now()

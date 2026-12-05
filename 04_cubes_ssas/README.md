@@ -18,7 +18,7 @@ Source : les vues `olap.v_*` du DWH. Guide pas à pas : doc « Créer le cube SS
 | `sql/10_Preparer_Source_Cube.sql` | SSMS, Moteur de base de données `localhost` (DWH) : schéma `olap`, 24 vues, droits du compte SSAS (v1.2) |
 | `ssas/11a` à `11e_Calculs_Cube_*.mdx` | Visual Studio : onglet Calculs de CHAQUE cube (un fichier par cube, 228 calculs au total : KPI, puis valeur N-1, évolution, statut et couleur de chaque KPI) |
 | `ssas/12a` à `12e_Recette_Cube_*.mdx` | SSMS, Analysis Services `localhost\DEV` : requêtes de recette + valeurs attendues, par cube |
-| `ssas/13_Traiter_Cube.xmla` | SSMS, Analysis Services : traite les 5 cubes métier |
+| `ssas/13_Traiter_Cube.xmla` | SSMS, Analysis Services : traite toute la base `TuniShop_OLAP` (les 6 cubes, Direction compris) |
 | `ssas/13b_Traiter_Cube_Direction.xmla` | SSMS, Analysis Services : traite le cube Direction |
 | `ssas/11f_Calculs_Cube_Direction.mdx`, `ssas/12f_Recette_Cube_Direction.mdx` | Calculs et recette du cube Direction |
 | `ssas/18_Creer_Cube_Direction.xmla` | SSMS, Analysis Services : crée le cube Direction |

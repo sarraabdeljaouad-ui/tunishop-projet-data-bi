@@ -75,7 +75,7 @@ la table `ana.ml_pred_ventes_2026` (ou de l'année suivante) est alors remplie.
 
 ## G. Passer de la version 1.1 à la version 1.2 (une fois)
 
-1. Fermer Power BI ; garder une copie de l'ancien dossier (`TuniShop_Etape7_Analyse_v1.1`).
+1. Fermer Power BI ; garder une copie de l'ancien dossier (par exemple `06_analyses_ml_v1.1`).
 2. `pip install -r 00_Commun/requirements.txt`.
 3. SSMS : `02_Tables_ana.sql` (4 nouvelles tables).
 4. Exécuter toute la chaîne (étapes 7 à 25) : la table `ana.ml_pred_demande_2025` est recréée automatiquement avec la colonne `prevision_retenue`.

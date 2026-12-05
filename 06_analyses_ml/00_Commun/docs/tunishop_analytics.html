@@ -42,7 +42,9 @@
                     <li><a href="tunishop_analytics/features.html">features</a></li>
                     <li><a href="tunishop_analytics/modeles.html">modeles</a></li>
                     <li><a href="tunishop_analytics/publication.html">publication</a></li>
+                    <li><a href="tunishop_analytics/suivi.html">suivi</a></li>
                     <li><a href="tunishop_analytics/temporal_split.html">temporal_split</a></li>
+                    <li><a href="tunishop_analytics/texte.html">texte</a></li>
                     <li><a href="tunishop_analytics/validation.html">validation</a></li>
             </ul>
 
@@ -71,7 +73,7 @@ tunishop_analytics    </h1>
     avec les MÊMES règles et les MÊMES variables, construites par le MÊME code. Un modèle de ML
     ne peut donc jamais utiliser une variable calculée autrement que ce que montre l'EDA.</p>
 
-<p>Les 7 fichiers :
+<p>Les fichiers principaux :
     config.py          réglages : serveur SQL, dossiers, valeurs validées, style des graphiques
     chargement.py      liaison DIRECTE avec les vues bi du DWH : connexion, requêtes SQL, lecture des vues
     validation.py      contrôles de qualité : totaux validés, intégrité, doublons, vides, valeurs extrêmes
@@ -79,7 +81,8 @@ tunishop_analytics    </h1>
     features.py        tables de variables (clients, commandes, produits_mois, expeditions)
                        et outils du data mining (RFM, paniers, recommandation)
     publication.py     copie de chaque résultat (CSV / Parquet) dans la base SQL TuniShop_ANALYTICS
-    modeles.py         registre des modèles : fiche d'identité de chaque modèle enregistré</p>
+    modeles.py         registre des modèles : fiche d'identité de chaque modèle enregistré
+    suivi.py           suivi des modèles de production : rejeu mois par mois, historique des exécutions (v1.5)</p>
 
 <p>Utilisation dans un notebook (le notebook est dans 01_EDA/, 02_Data_Mining/ ou 03_Machine_Learning/) :
     import sys; sys.path.insert(0, "../00_Commun")
@@ -100,7 +103,7 @@ tunishop_analytics    </h1>
 </span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="sd">    avec les MÊMES règles et les MÊMES variables, construites par le MÊME code. Un modèle de ML</span>
 </span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="sd">    ne peut donc jamais utiliser une variable calculée autrement que ce que montre l'EDA.</span>
 </span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="sd">Les 7 fichiers :</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="sd">Les fichiers principaux :</span>
 </span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="sd">    config.py          réglages : serveur SQL, dossiers, valeurs validées, style des graphiques</span>
 </span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="sd">    chargement.py      liaison DIRECTE avec les vues bi du DWH : connexion, requêtes SQL, lecture des vues</span>
 </span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="sd">    validation.py      contrôles de qualité : totaux validés, intégrité, doublons, vides, valeurs extrêmes</span>
@@ -109,12 +112,13 @@ tunishop_analytics    </h1>
 </span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="sd">                       et outils du data mining (RFM, paniers, recommandation)</span>
 </span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="sd">    publication.py     copie de chaque résultat (CSV / Parquet) dans la base SQL TuniShop_ANALYTICS</span>
 </span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="sd">    modeles.py         registre des modèles : fiche d'identité de chaque modèle enregistré</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a><span class="sd">Utilisation dans un notebook (le notebook est dans 01_EDA/, 02_Data_Mining/ ou 03_Machine_Learning/) :</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">    import sys; sys.path.insert(0, "../00_Commun")</span>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="sd">    from tunishop_analytics import config, chargement, validation, temporal_split, features</span>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a><span class="sd">"""</span>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="n">__version__</span> <span class="o">=</span> <span class="s2">"3.2"</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="sd">    suivi.py           suivi des modèles de production : rejeu mois par mois, historique des exécutions (v1.5)</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">Utilisation dans un notebook (le notebook est dans 01_EDA/, 02_Data_Mining/ ou 03_Machine_Learning/) :</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="sd">    import sys; sys.path.insert(0, "../00_Commun")</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a><span class="sd">    from tunishop_analytics import config, chargement, validation, temporal_split, features</span>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="sd">"""</span>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a><span class="n">__version__</span> <span class="o">=</span> <span class="s2">"3.2"</span>
 </span></pre></div>
 
 

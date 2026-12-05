@@ -28,7 +28,7 @@
 
    Avant de lancer : adapter les 3 variables ci-dessous.
      @python   : chemin complet de python.exe (celui où pandas, pyodbc... sont installés)
-     @racine   : dossier TuniShop_Etape7_Analyse sur ton PC
+     @racine   : dossier 06_analyses_ml sur ton PC
      @proxy    : proxy de l'étape (le même que tes étapes Python / SSIS), ou NULL pour le compte
                  du service Agent. Ce compte doit avoir les droits du script 05.
      @profil   : profil Windows du compte du proxy (pour retrouver ses bibliothèques Python).

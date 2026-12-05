@@ -105,7 +105,7 @@ Docker Desktop seulement pour le mode Airflow.
 | Dépôt | Contenu |
 |---|---|
 | [tunishop-plateforme-360](https://github.com/sarraabdeljaouad-ui/tunishop-plateforme-360) | Plateforme vue 360, version Streamlit |
-| [tunishop-plateforme-360-web](https://github.com/sarraabdeljaouad-ui/tunishop-plateforme-360-web) | Plateforme vue 360, version HTML (GitHub Pages) |
+| [tunishop-plateforme-360-web](https://github.com/sarraabdeljaouad-ui/Tunishop-plateforme-360-web) | Plateforme vue 360, version HTML (GitHub Pages) |
 
 ## Organisation du dépôt
 
