@@ -30,3 +30,5 @@ Le code est dans deux dépôts séparés :
 Les deux versions affichent les mêmes données et les mêmes textes (141 pages comparées, puis la page Modèles
 en édition 2). Chaque document de recette est fourni en Word et en PDF ; le PV global
 (`Validation Plateforme/PV_Recette_Global_Plateforme_Vue360.pdf`) prononce la recette des deux versions.
+
+**Dates.** Comme pour l'étape d'analyse, les documents de recette portent les dates du planning du projet (recette Streamlit du 07 au 11/12/2026, recette HTML du 14 au 18/12/2026, rapport de phase du 19/12/2026, édition 2 du 21/12/2026). Les dates citées dans leur texte pour les exécutions (scripts SQL, exports, tests, publications, corrections) sont celles des traitements réels, du 14 au 20/11/2026.
